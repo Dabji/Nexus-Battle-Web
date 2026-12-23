@@ -30,8 +30,7 @@ const participantOf = (result: BattleResult, subject: string | null): Participan
   subject === null ? null : (result.participants.find((p) => p.playerId === subject) ?? null)
 
 const isDisconnected = (result: BattleResult, participant: ParticipantOutcome): boolean =>
-  result.disconnected !== null &&
-  result.disconnected.teamLabel === participant.teamLabel &&
+  result.disconnected?.teamLabel === participant.teamLabel &&
   result.disconnected.seat === participant.seat
 
 const standingText = (team: TeamStanding): TeamStandingText => ({

@@ -459,6 +459,9 @@ describe('useAuctionRealtime — reconexion y recuperacion (CA-03)', () => {
 
 describe('useAuctionRealtime — reversion: el realtime apagado en el servidor (ADR-024)', () => {
   it('un 404 al pedir el ticket deja la conexion en disabled: no reintenta ni sondea', async () => {
+    // El reloj falso va ANTES de montar: si no, el reintento queda en el reloj real
+    // y avanzar el falso no lo dispara.
+    vi.useFakeTimers({ shouldAdvanceTime: true })
     const tickets = vi.fn<TicketProvider>(() =>
       Promise.reject(new HttpError(404, 'Not Found', null)),
     )
@@ -473,7 +476,6 @@ describe('useAuctionRealtime — reversion: el realtime apagado en el servidor (
     await waitFor(() => {
       expect(result.current.connection).toBe('disabled')
     })
-    vi.useFakeTimers()
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000)
     })
@@ -488,6 +490,9 @@ describe('useAuctionRealtime — reversion: el realtime apagado en el servidor (
   })
 
   it('un fallo de red al pedir el ticket SI se reintenta (no es lo mismo que "apagado")', async () => {
+    // El reloj falso va ANTES de montar: si no, el reintento queda en el reloj real
+    // y avanzar el falso no lo dispara.
+    vi.useFakeTimers({ shouldAdvanceTime: true })
     let attempts = 0
     const tickets = vi.fn<TicketProvider>(() => {
       attempts += 1
@@ -506,11 +511,9 @@ describe('useAuctionRealtime — reversion: el realtime apagado en el servidor (
     await waitFor(() => {
       expect(result.current.connection).toBe('reconnecting')
     })
-    vi.useFakeTimers()
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1_000)
     })
-    vi.useRealTimers()
 
     await socketNumber(sockets, 1)
     expect(tickets).toHaveBeenCalledTimes(2)
