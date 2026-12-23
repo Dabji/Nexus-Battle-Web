@@ -70,7 +70,7 @@ export const MissionExperiencePanel = ({
         <p className="text-sm text-muted">{t('missions:expPanel.noSummary')}</p>
       )}
 
-      {experience !== null && experience.defeats === 0 && (
+      {experience?.defeats === 0 && (
         <p className="text-sm text-muted">{t('missions:expPanel.noDefeats')}</p>
       )}
 

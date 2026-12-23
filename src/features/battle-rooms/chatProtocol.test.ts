@@ -120,7 +120,7 @@ describe('parseServerFrame', () => {
     })
 
     expect(frame).toMatchObject({ type: 'chat.subscribed', upTo: 3, truncated: true })
-    expect(frame !== null && frame.type === 'chat.subscribed' && frame.messages).toHaveLength(2)
+    expect(frame?.type === 'chat.subscribed' && frame.messages).toHaveLength(2)
   })
 
   it('chat.subscribed con historial vacio', () => {

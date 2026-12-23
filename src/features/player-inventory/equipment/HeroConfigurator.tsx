@@ -221,8 +221,7 @@ export const HeroConfigurator = ({
   // principal es Desequipar, no Equipar. `selectedProductReference` es el
   // `itemId` real que `onSelectEquippedItem` propago al elegir esa ranura.
   const equippedAtSlot = equippedEntryForSlot(equipment, selectedSlot)
-  const isUnequipContext =
-    equippedAtSlot !== null && equippedAtSlot.itemId === selectedProductReference
+  const isUnequipContext = equippedAtSlot?.itemId === selectedProductReference
   const canUnequip =
     heroRef !== null && isUnequipContext && equipment?.locked !== true && !unequipMutation.isPending
 
