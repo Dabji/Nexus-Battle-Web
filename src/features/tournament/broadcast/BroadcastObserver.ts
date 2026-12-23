@@ -139,8 +139,7 @@ export class BroadcastObserver {
         (view.state.revision === previous.state.revision &&
           view.state.selectedMatchId !== previous.state.selectedMatchId) ||
         (previous.snapshot !== null &&
-          s !== null &&
-          previous.snapshot.matchId === s.matchId &&
+          previous.snapshot.matchId === s?.matchId &&
           (s.combatRoomId !== previous.snapshot.combatRoomId ||
             s.seq < previous.snapshot.seq ||
             (previous.snapshot.status === 'FINISHED' && s.status !== 'FINISHED'))))

@@ -56,7 +56,7 @@ export const HeroSelectionView = ({
   // otra elección se deja vacío, en vez de mostrar el equipamiento del anterior
   // bajo el nombre del nuevo, que sería una afirmación falsa.
   const configuracionVisible =
-    selection !== null && selection.configuration.hero.reference === activeReference
+    selection?.configuration.hero.reference === activeReference
       ? selection.configuration
       : undefined
 

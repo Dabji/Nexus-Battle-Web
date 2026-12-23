@@ -51,6 +51,8 @@ export default defineConfig([
         { prefer: 'type-imports', fixStyle: 'separate-type-imports' },
       ],
       'no-console': 'error',
+      // `void x` marca a proposito un valor que se recibe y no se usa.
+      '@typescript-eslint/no-meaningless-void-operator': 'off',
     },
   },
 

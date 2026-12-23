@@ -91,8 +91,7 @@ export const ProductThumb = ({ src, alt, className }: ProductThumbProps): React.
   }, [src, subject])
 
   const resolvedUrl =
-    direct ??
-    (loaded !== null && loaded.src === src && loaded.subject === subject ? loaded.url : null)
+    direct ?? (loaded?.src === src && loaded.subject === subject ? loaded.url : null)
 
   // `product-thumb` es un gancho ESTABLE (no `role="img"`, que solo existe en
   // la rama de respaldo mas abajo): deja que un consumidor concreto anule el
