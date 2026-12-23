@@ -1,209 +1,321 @@
-# Nexus-Battle-Web
+<div align="center">
 
-Aplicación web de Nexus Battles VI. Es la interfaz de los seis bounded contexts del producto: cuenta, inventario, catálogo, comunidad, pedidos y notificaciones.
+<img src="public/assets/logo.png" alt="The Nexus Battles VI" width="520" />
 
-Este repositorio contiene código y Pull Requests. No contiene Issues ni Product Backlog: la fuente única de verdad es [Nexus-Battle-Management](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management).
+# Nexus Battles VI — Web
 
-- **Teams propietarios:** Team Alfa, Team Beta y Team Gama. Es el único repositorio compartido por los tres; `CODEOWNERS` reparte la propiedad **por feature**, alineada con la propiedad de cada servicio.
-- **Arquitectura interna:** una feature por bounded context, sin microfrontends
-- **Documentación técnica del sistema:** [Nexus-Battle-Infrastructure](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure)
+**THE NEXUS BATTLES VI: RETURN OF THE WARRIOR**
 
-## La aplicación no conoce la topología de los servicios
+Un RPG de cartas y batallas por turnos en el navegador: elige un héroe, equípalo, combate en línea, subasta tu botín y compite en torneos.
 
-Todas las peticiones salen contra el **mismo origen**, bajo `/api`. Es el proxy inverso quien enruta hacia el servicio correspondiente.
+<img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+<img src="https://img.shields.io/badge/TypeScript-7-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 7" />
+<img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+<img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind 4" />
+<img src="https://img.shields.io/badge/Vitest-300%20archivos%20de%20prueba-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest 300 archivos de prueba" />
+<img src="https://img.shields.io/badge/Licencia-MIT-F2C14E?style=for-the-badge" alt="Licencia MIT" />
 
-```text
-navegador  ->  /api/v1/catalog/products  ->  proxy  ->  Catalog
-               /api/orders                    Commerce
-               /api/threads                   Community
+<img src="docs/media/demo.gif" alt="Recorrido por la tienda, el inventario, las misiones y la arena de Nexus Battles VI" width="800" />
+
+[🎮 Qué es](#-qué-es) · [📸 Galería](#-galería) · [🧱 Arquitectura](#-arquitectura) · [🔧 Cómo se hizo](#-cómo-se-hizo) · [🚀 Pruébalo](#-pruébalo-en-tu-equipo) · [👥 Equipo](#-equipo) · [🇺🇸 English](#-english)
+
+</div>
+
+---
+
+## 🎮 Qué es
+
+**Nexus Battles VI** es un videojuego web hecho por 18 estudiantes de la Universidad Pontificia Bolivariana entre agosto y octubre de 2026, organizados en tres equipos Scrum. Son **12 servicios, una aplicación web y una infraestructura en AWS**, repartidos en 15 repositorios.
+
+Este es el de la **aplicación web**: la única pieza que toca el jugador y la única que compartieron los tres equipos.
+
+|                            |                                                                         |
+| -------------------------- | ----------------------------------------------------------------------- |
+| ⚔️ **Jugar Online**        | Salas 1v1, 2v2 y 3v3, chat en vivo y combate por turnos sobre WebSocket |
+| 🤖 **Jugador vs Máquina**  | Batallas contra un rival controlado por IA                              |
+| 🗺️ **Misiones**            | Tablón, dificultades, seguimiento animado e informe final               |
+| 🏆 **Torneos**             | Inscripción por equipos y llaves de doble eliminación                   |
+| 🎒 **Mi Inventario**       | Ocho héroes, armas, armaduras, ítems y épicas para equipar              |
+| 🛒 **E-commerce**          | Carrito, lista de deseos y pago **simulado**                            |
+| 🔨 **Subastas**            | Pujas, compra inmediata, puja automática y seguimiento                  |
+| 🏛️ **Consola del Consejo** | Productos, misiones, roles, moderación, banners y chatbot               |
+| 🌍 **Para todos**          | Español, inglés, francés y portugués · tema claro y oscuro              |
+
+> [!NOTE]
+> El juego estuvo publicado en AWS durante el curso. Las imágenes de esta página se grabaron con datos de prueba, y [puedes recorrer las pantallas en local](#-pruébalo-en-tu-equipo) sin montar ningún servicio.
+
+## 📸 Galería
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/arena.webp" alt="Arena 3 vs 3" /><br /><sub>Arena 3 vs 3</sub></td>
+<td align="center" width="50%"><img src="docs/media/tienda.webp" alt="E-commerce" /><br /><sub>E-commerce</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/media/inventario.webp" alt="Mi Inventario" /><br /><sub>Mi Inventario</sub></td>
+<td align="center" width="50%"><img src="docs/media/misiones.webp" alt="Tablón de misiones" /><br /><sub>Tablón de misiones</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/media/subastas.webp" alt="Subastas activas" /><br /><sub>Subastas activas</sub></td>
+<td align="center" width="50%"><img src="docs/media/torneo.webp" alt="Llaves del torneo" /><br /><sub>Llaves del torneo</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>☀️ El mismo juego en tema claro</b></summary>
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/arena-claro.webp" alt="Arena" /><br /><sub>Arena</sub></td>
+<td align="center" width="50%"><img src="docs/media/tienda-claro.webp" alt="E-commerce" /><br /><sub>E-commerce</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/media/inventario-claro.webp" alt="Mi Inventario" /><br /><sub>Mi Inventario</sub></td>
+<td align="center" width="50%"><img src="docs/media/misiones-claro.webp" alt="Misiones" /><br /><sub>Misiones</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>🏛️ Cuenta y administración</b></summary>
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/inicio-sesion.webp" alt="Inicio de sesión" /><br /><sub>Inicio de sesión</sub></td>
+<td align="center" width="50%"><img src="docs/media/cuenta.webp" alt="Mi cuenta" /><br /><sub>Mi cuenta</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/media/estadisticas.webp" alt="Estadísticas y logros" /><br /><sub>Estadísticas y logros</sub></td>
+<td align="center" width="50%"><img src="docs/media/moderacion.webp" alt="Cola de moderación" /><br /><sub>Cola de moderación</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/media/notificaciones.webp" alt="Banners informativos" /><br /><sub>Banners informativos</sub></td>
+</tr>
+</table>
+
+</details>
+
+Cada repositorio de servicio tiene su propia demostración: la [batalla](https://github.com/Dabji/Nexus-Battle-Combat), la [compra](https://github.com/Dabji/Nexus-Battle-Commerce), las [subastas](https://github.com/Dabji/Nexus-Battle-Auction)…
+
+## 🧱 Arquitectura
+
+La aplicación **no sabe cuántos servicios hay detrás**. Pide todo al mismo origen, bajo `/api`, y es el proxy quien reparte.
+
+```mermaid
+flowchart LR
+  subgraph navegador["🌐 Navegador"]
+    direction TB
+    rutas["routes + app<br/>armazón y guardas por rol"] --> features["features<br/>una por área del juego"]
+    features --> shared["components · shared · lib<br/>interfaz, sesión, idiomas, HTTP"]
+  end
+  shared -->|"HTTPS /api"| caddy{{"Caddy<br/>proxy inverso"}}
+  shared -->|"WebSocket"| caddy
+  caddy --> juego["⚔️ Juego<br/>Combat · Missions · Tournament"]
+  caddy --> economia["💰 Economía<br/>Catalog · Commerce · Auction · Wallet · Player-Inventory"]
+  caddy --> personas["👤 Personas<br/>Account · Community · Notifications · Chatbot"]
 ```
 
-Esa indirección es lo que permite que la demo corra en una sola máquina y que la arquitectura objetivo viva detrás de un balanceador **sin cambiar una línea del frontend**. Ningún componente construye una URL de servicio a mano: todo pasa por `src/lib/http.ts`.
+Dos reglas las hace cumplir ESLint en cada PR, no la buena voluntad:
 
-## Recursos visuales de Producto
+- Una **feature no importa de otra feature**.
+- `shared`, `lib` y `components` **no pueden importar de `features`**.
 
-La administración carga la imagen principal de Producto mediante una intención
-firmada de Catalog y una carga directa temporal a S3; el navegador no guarda
-credenciales AWS ni URL firmadas. Tras la validación, Catalog devuelve la URL
-canónica que se usa al crear el Producto. El flujo, límites y pruebas están
-documentados en [HU-37.7](docs/frontend/hu-37-7-product-assets.md).
+<details>
+<summary><b>📁 Estructura de carpetas</b></summary>
 
-## Inicio de sesión
+```text
+src/
+├── app/          Armazón, cabecera, guardas por rol y Consola del Consejo
+├── routes/       Rutas del producto y vistas de desarrollo (/__dev)
+├── features/     auction · battle-rooms · chat · commerce · missions · tournament …
+├── components/   Piezas de interfaz reutilizables
+├── shared/       Sesión, idiomas, sonido y biblioteca visual
+├── lib/          Cliente HTTP y formato
+└── test/         Configuración de pruebas
+```
 
-La tienda se abre en `/ecommerce`; `/orders` conserva una redirección dentro de la aplicación.
-Consulta [contratos, estados y alcance de E-commerce](docs/frontend/ecommerce-integration.md)
-para la integración con productos canónicos, deseos, carrito, pago simulado y guardado.
+</details>
 
-La aplicación usa **código de autorización con PKCE** contra el hosted UI del user pool de Cognito ([ADR-004](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/main/docs/adr/ADR-004-identity-directory.md)).
+## 🧰 Tecnologías
 
-**El cliente es público: no tiene secreto de cliente.** Y no es una omisión — un secreto embebido en el paquete servido al navegador **es público por definición**. Lo que sustituye al secreto es PKCE: el código de autorización que viaja por la barra de direcciones **no sirve de nada por sí solo**, porque canjearlo exige presentar un verificador que nunca sale de esta pestaña.
+| Pieza       | Elección                                   | Para qué                                                    |
+| ----------- | ------------------------------------------ | ----------------------------------------------------------- |
+| Interfaz    | React 19 · React Router 8 · Tailwind CSS 4 | Pantallas y estilos                                         |
+| Datos       | TanStack Query 5 · Zustand 5               | Estado del servidor y del cliente, por separado             |
+| Tiempo real | WebSocket nativo                           | Batallas y chat                                             |
+| Idiomas     | i18next                                    | ES · EN · FR · PT; cada idioma se descarga solo si se elige |
+| Sonido      | Howler + audio sintetizado por código      | Música y efectos sin muestras de terceros                   |
+| Calidad     | TypeScript 7 · ESLint · Prettier · Vitest  | Tipos, reglas y pruebas, con cobertura mínima del 80 %      |
+| Entrega     | Docker · Caddy · GitHub Actions            | Imagen estática que corre sin root                          |
 
-No se usa el flujo implícito: devuelve los tokens en el fragmento de la URL, donde quedan en el historial del navegador y en cualquier registro que capture direcciones.
+## 🔧 Cómo se hizo
 
-### Los tokens viven en memoria
+Tres sprints, una historia de usuario por rama y revisión obligatoria antes de integrar. El backlog completo está en [Management](https://github.com/Dabji/Nexus-Battle-Management) y las decisiones de arquitectura, en los [ADR](https://github.com/Dabji/Nexus-Battle-Infrastructure/tree/main/docs/adr).
 
-Ni `localStorage` ni `sessionStorage`. La contrapartida hay que decirla entera: **recargar la página obliga a volver a iniciar sesión**. A cambio, un script inyectado no encuentra ninguna credencial que robar, y el token de refresco —el de vida larga— no llega a tocar disco.
+**Decisiones que marcaron el resultado**
 
-Lo único que se guarda entre redirecciones es el **verificador de PKCE**, en `sessionStorage`, porque la página se descarta al navegar al proveedor. Es aceptable y conviene saber por qué: sirve una sola vez, se borra al leerlo, caduca con la pestaña y no vale de nada sin el código de autorización, que llega por otro camino.
+- **Los tokens de acceso no tocan el disco.** Viven en memoria, y la sesión se recupera al recargar con una cookie `HttpOnly` que JavaScript no puede leer.
+- **El navegador no decide nada importante.** Los roles solo dibujan la interfaz; cada servicio verifica la firma del token por su cuenta, y el daño de un golpe lo calcula Combat.
+- **Cada pantalla se puede ver aislada.** Las rutas `/__dev` montan las vistas con datos de prueba. Un script revisa el paquete de producción y hace fallar la compilación si alguna se cuela.
+- **Todo el arte animado se procesa con scripts.** 102 objetos y 8 héroes en pixel art, con origen y huella SHA-256 registrados.
 
-### Lo que el navegador NO decide
+**Problemas reales que nos enseñaron algo**
 
-`readIdentityClaims` lee el token de identidad **sin verificar la firma**, y eso es correcto, no un atajo: **un navegador no puede decidir si confía en sí mismo**. Esos datos solo alimentan la interfaz.
+- **Dos ramas, dos verdades.** `main` y `develop` divergieron durante un sprint con trabajo en ambas; a la desplegada le faltaban 74 archivos, y cada mitad pasaba su CI en verde. Desde entonces `main` solo recibe la promoción completa de `develop`.
+- **Pruebas verdes, producto roto.** Cuatro fallos del registro y del inicio de sesión solo aparecieron al usarlo con una persona delante. Dejamos de cerrar historias solo con la suite en verde.
+- **Dos TypeScript a la vez.** El 7 compila, pero `typescript-eslint` aún no lo admitía, así que conviven el 7 y el 6 hasta que lo haga.
 
-La verificación que importa la hace **cada servicio** contra el JWKS del pool antes de atender la petición. Si el token estuviera manipulado, el servidor rechazaría la petición igualmente.
+## 🚀 Pruébalo en tu equipo
 
-### Entrar y darse de alta son la misma mecánica
-
-La cabecera ofrece **Crear cuenta** junto a **Iniciar sesión**. Las dos llevan al
-proveedor con el mismo flujo —código de autorización con PKCE, mismo
-`redirect_uri`, mismo canje—; lo único que cambia es en qué pantalla aterriza la
-persona: `/signup` o `/oauth2/authorize`.
-
-No es una comodidad. **Account dejó de crear identidades**: exige un sujeto ya
-verificado y responde 401 sin él, así que la única forma de tener cuenta es
-pasar por la pantalla de alta del proveedor. El enlace «Sign up» que Cognito
-pinta dentro de la pantalla de entrar ya existía, pero quien todavía no tiene
-cuenta no tiene por qué adivinar que la forma de crearla está ahí dentro.
-
-Ambas rutas comparten `comenzarAutorizacion` a propósito: separarlas obligaría a
-corregir el flujo dos veces, y una de las dos se quedaría atrás.
-
-### Sin proveedor configurado, la interfaz lo dice
-
-Si `VITE_COGNITO_DOMAIN` o `VITE_COGNITO_CLIENT_ID` están vacíos, no hay sesión posible y la cabecera muestra **«Sin proveedor de identidad: nadie verifica quién realiza las peticiones»**, en lugar de un botón de iniciar sesión que no puede funcionar. Un control que no hace nada es peor que su ausencia: sugiere que hay autenticación donde no la hay.
-
-| Variable                 | Nota                                                    |
-| ------------------------ | ------------------------------------------------------- |
-| `VITE_COGNITO_DOMAIN`    | Dominio del hosted UI, sin barra final                  |
-| `VITE_COGNITO_CLIENT_ID` | Identificador del cliente **público**. No es un secreto |
-| `VITE_APP_ORIGIN`        | Solo para fijar el origen en pruebas                    |
-
-## Requisitos
-
-| Herramienta | Versión                                       |
-| ----------- | --------------------------------------------- |
-| Node.js     | 24 LTS (`.nvmrc` fija el major 24)            |
-| npm         | 11 o superior                                 |
-| Docker      | opcional, para construir y ejecutar la imagen |
-
-Este repositorio usa **npm** y `package-lock.json`. No se utilizan pnpm ni yarn.
-
-## Puesta en marcha
+Necesitas **Node.js 24** y npm 11.
 
 ```bash
-nvm use
+git clone https://github.com/Dabji/Nexus-Battle-Web.git
+cd Nexus-Battle-Web
 npm ci
 npm run dev
 ```
 
-La aplicación queda en `http://localhost:5173`. El servidor de desarrollo redirige `/api` a `http://localhost:3000`; ajusta el destino en `vite.config.ts` si ejecutas otro servicio.
+Sin ningún servicio levantado, estas vistas funcionan con datos de prueba:
 
-## Stack
+| Vista                 | Dirección                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| Arena de batalla      | <http://localhost:5173/__dev/battle-rooms/battle-remaster-preview> |
+| Lobby de Jugar Online | <http://localhost:5173/__dev/battle-rooms/lobby-remaster-preview>  |
+| Mi Inventario         | <http://localhost:5173/__dev/inventory>                            |
+| Misiones              | <http://localhost:5173/__dev/missions>                             |
+| Tienda                | <http://localhost:5173/__dev/ecommerce/marketplace-preview>        |
+| Subastas              | <http://localhost:5173/__dev/auction/marketplace>                  |
+| Torneo                | <http://localhost:5173/__dev/tournament/registration>              |
 
-| Pieza          | Versión         | Nota                                   |
-| -------------- | --------------- | -------------------------------------- |
-| React          | 19.2.8          |                                        |
-| Vite           | 8.2.2           | Compilación y servidor de desarrollo   |
-| TypeScript     | **7.0.2**       | Verificación de tipos y compilación    |
-| Tailwind CSS   | 4.3.3           | Configuración en CSS mediante `@theme` |
-| TanStack Query | 5.101.4         | Estado del servidor                    |
-| Zustand        | 5.0.15          | Estado de cliente                      |
-| React Router   | 8.3.0           |                                        |
-| Vitest + RTL   | 4.1.11 / 16.3.2 |                                        |
+Para jugar de verdad hacen falta los servicios: el arranque completo está en [Infrastructure](https://github.com/Dabji/Nexus-Battle-Infrastructure).
 
-## Compatibilidad de TypeScript
-
-Este repositorio instala **dos** copias de TypeScript de forma deliberada:
-
-| Paquete                               | Versión | Uso                                            |
-| ------------------------------------- | ------- | ---------------------------------------------- |
-| `typescript`                          | 6.0.3   | API JavaScript que consume typescript-eslint   |
-| `typescript7` (alias de `typescript`) | 7.0.2   | Compilador y verificador de tipos del producto |
-
-`typescript-eslint` todavía no soporta TypeScript 7 y **aborta en ejecución** si lo detecta. Este es el patrón _side-by-side_ documentado por el propio proyecto de TypeScript. La verificación de tipos autoritativa la realiza TypeScript 7, y `build` depende de ella. El detalle y la condición de salida están en ADR-003 de Nexus-Battle-Infrastructure.
-
-Dos cambios de TypeScript 7 afectaron a este repositorio y quedan documentados aquí porque volverán a aparecer:
-
-- **`baseUrl` fue eliminado.** Los `paths` se declaran relativos al `tsconfig.json`, con prefijo explícito `./`.
-- **`exactOptionalPropertyTypes`** impide asignar `undefined` a una propiedad opcional. Por eso `HttpClient` compone el `RequestInit` por partes en lugar de declarar `headers: undefined`.
-
-## Scripts
-
-| Script                  | Descripción                                          |
-| ----------------------- | ---------------------------------------------------- |
-| `npm run dev`           | Servidor de desarrollo                               |
-| `npm run build`         | Verifica tipos con TypeScript 7 y compila a `dist/`  |
-| `npm run preview`       | Sirve la compilación de producción localmente        |
-| `npm run typecheck`     | Verificación de tipos con TypeScript 7               |
-| `npm run lint`          | ESLint con reglas basadas en información de tipos    |
-| `npm run lint:fix`      | Corrige automáticamente lo que ESLint puede corregir |
-| `npm run format`        | Aplica Prettier                                      |
-| `npm run format:check`  | Verifica el formato sin modificar archivos           |
-| `npm test`              | Ejecuta las pruebas                                  |
-| `npm run test:watch`    | Pruebas en modo observación                          |
-| `npm run test:coverage` | Pruebas con cobertura y umbral del 80 %              |
-
-## Estructura
-
-```text
-src/
-  app/               Composicion de la aplicacion, layout y pagina de error.
-  routes/            Definicion de rutas y navegacion.
-  features/          Una carpeta por bounded context.
-  components/ui/     Componentes de interfaz reutilizables.
-  shared/            Estado y configuracion compartidos entre features.
-  lib/               Cliente HTTP y utilidades de formato.
-  hooks/             Hooks reutilizables.
-  test/              Configuracion y ayudantes de prueba.
-```
-
-**No hay microfrontends.** Es una única aplicación con una feature por contexto.
-
-Dos reglas de arquitectura se verifican en CI mediante ESLint:
-
-- Las capas compartidas (`shared`, `lib`, `components`) **no pueden importar de `features`**. Sin esa regla, la capa compartida acaba siendo el punto por el que todo se acopla con todo.
-- Una feature **no importa de otra feature**. La comunicación ocurre por rutas, por estado compartido o por el cliente HTTP.
-
-## Estado de las pantallas
-
-| Ruta             | Estado                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------- |
-| `/catalog`       | **Implementada**: consume el servicio Catalog, filtra por categoría y formatea importes |
-| `/inventory`     | Marcador de posición declarado                                                          |
-| `/community`     | Marcador de posición declarado                                                          |
-| `/orders`        | Marcador de posición declarado                                                          |
-| `/account`       | Marcador de posición declarado                                                          |
-| `/notifications` | Marcador de posición declarado                                                          |
-
-Las pantallas no implementadas **lo dicen explícitamente y nombran el servicio responsable**. No muestran datos inventados: una pantalla con contenido simulado es indistinguible de una terminada, y esa confusión es peor que una pantalla vacía honesta. Hay pruebas que verifican precisamente eso.
-
-## Docker
+<details>
+<summary><b>🧪 Comprobaciones, las mismas que corre el CI</b></summary>
 
 ```bash
-docker build -t nexus-battle-web:local .
-docker run --rm -p 8080:8080 nexus-battle-web:local
+npm run typecheck      # TypeScript 7
+npm run lint           # reglas y límites entre features
+npm run format:check
+npm run test:coverage  # falla por debajo del 80 %
+npm run build          # incluye la revisión del paquete de producción
 ```
 
-La aplicación es un conjunto de ficheros estáticos y no necesita Node en ejecución: la imagen final es Caddy sirviendo `dist/`, lo que elimina el runtime de JavaScript y reduce la superficie de ataque.
+</details>
 
-La imagen oficial de Caddy corre como **root** y no define un usuario sin privilegios, así que el Dockerfile crea uno (`web`, uid 1000) y cambia a él. Caddy escucha en 8080, un puerto no privilegiado, por lo que no necesita root para enlazarlo.
+## 📖 Documentación
 
-El `Caddyfile` devuelve `index.html` para cualquier ruta desconocida, que es lo que exige el enrutado en el cliente; sin eso, recargar en `/catalog` produciría un `404`.
+- [Guía técnica](docs/guia-tecnica.md): sesión, variables, Docker y detalles de TypeScript
+- [Idiomas](docs/frontend/i18n.md) · [Diseño adaptable](docs/frontend/base-responsive.md) · [Biblioteca visual](docs/visual-library/arquitectura-biblioteca-visual.md)
+- [Origen y licencias de los recursos](docs/assets/README.md)
+- [Cómo contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
 
-## Limitaciones conocidas del alcance actual
+## 🧩 Parte de Nexus Battles VI
 
-- **Recargar la página cierra la sesión.** Es la contrapartida de mantener los tokens en memoria, y es deliberada.
-- ~~**No existe todavía el user pool.**~~ **Superado.** El pool `us-east-1_HrEiSzzKW` está aprovisionado y en uso por los cinco servicios. La cabecera sigue declarando la ausencia cuando la compilación no lleva configuración de proveedor, que es lo correcto para desarrollo local.
-- Las URL de retorno registradas son `http://localhost:5173/auth/callback` y `https://nexus.simuladorupbbga.app/auth/callback`. El workflow incorpora el dominio y el identificador público de Cognito al bundle de la demo y comprueba su presencia antes de publicar la imagen.
-- **No se renueva el testimonio automáticamente.** Al caducar, la siguiente petición encontrará `null` y habrá que volver a iniciar sesión. Renovar con el token de refresco exige decidir dónde guardarlo, y esa decisión no se toma de pasada.
-- **Cinco de las seis pantallas no están implementadas.** Ver la tabla anterior.
-- **No hay pruebas de extremo a extremo.** Playwright se incorporará cuando exista un flujo completo que ejercitar; con una sola pantalla implementada aportaría menos que las pruebas de integración actuales.
-- Toda variable con prefijo `VITE_` acaba en el paquete servido al navegador y es **pública**. Aquí no se declara ningún secreto.
+|     | Repositorio                                                                | Qué hace                                   | Datos / tecnología |
+| --- | -------------------------------------------------------------------------- | ------------------------------------------ | ------------------ |
+| 🎮  | **Web** ← estás aquí                                                       | La aplicación: todo lo que ve el jugador   | React              |
+| 🔐  | [Account](https://github.com/Dabji/Nexus-Battle-Account)                   | Registro, sesión, segundo factor y roles   | PostgreSQL         |
+| 🎒  | [Player-Inventory](https://github.com/Dabji/Nexus-Battle-Player-Inventory) | Héroes, equipamiento, cofres e inventario  | MongoDB            |
+| 📚  | [Catalog](https://github.com/Dabji/Nexus-Battle-Catalog)                   | Productos, habilidades y su administración | MongoDB            |
+| 🛒  | [Commerce](https://github.com/Dabji/Nexus-Battle-Commerce)                 | Carrito, pedidos y pago simulado           | PostgreSQL         |
+| ⚔️  | [Combat](https://github.com/Dabji/Nexus-Battle-Combat)                     | Batallas por turnos, chat e IA de combate  | MongoDB            |
+| 🗺️  | [Missions](https://github.com/Dabji/Nexus-Battle-Missions)                 | Misiones, dificultades y recompensas       | PostgreSQL         |
+| 🏆  | [Tournament](https://github.com/Dabji/Nexus-Battle-Tournament)             | Torneos de doble eliminación               | PostgreSQL         |
+| 🔨  | [Auction](https://github.com/Dabji/Nexus-Battle-Auction)                   | Subastas, pujas y puja automática          | PostgreSQL         |
+| 💰  | [Wallet](https://github.com/Dabji/Nexus-Battle-Wallet)                     | Créditos, reservas y apuestas              | PostgreSQL         |
+| 💬  | [Community](https://github.com/Dabji/Nexus-Battle-Community)               | Comentarios, moderación y sanciones        | PostgreSQL         |
+| 🔔  | [Notifications](https://github.com/Dabji/Nexus-Battle-Notifications)       | Avisos en la campana y correos             | MongoDB            |
+| 🤖  | [Chatbot](https://github.com/Dabji/Nexus-Battle-Chatbot)                   | Asistente propio en Python, sin LLM        | PostgreSQL         |
+| ☁️  | [Infrastructure](https://github.com/Dabji/Nexus-Battle-Infrastructure)     | AWS con Terraform, ADR y despliegue        | Terraform          |
+| 📋  | [Management](https://github.com/Dabji/Nexus-Battle-Management)             | Backlog, historias de usuario y Scrum      | GitHub Projects    |
 
-## Contribución
+## 👥 Equipo
 
-Se aplican las convenciones descritas en [CONTRIBUTING.md](CONTRIBUTING.md) y la [política de trazabilidad entre repositorios](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/blob/main/docs/governance/cross-repository-traceability.md) de Management.
+**Team Alfa**
 
-## Licencia
+<table><tr>
+<td align="center" width="140"><a href="https://github.com/Dabji"><img src="https://github.com/Dabji.png?size=120" width="64" alt="Dabji" /><br /><sub><b>Dabji</b></sub></a><br /><sub>Scrum Master</sub></td>
+<td align="center" width="140"><a href="https://github.com/Richard117297"><img src="https://github.com/Richard117297.png?size=120" width="64" alt="Richard117297" /><br /><sub><b>Richard117297</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/juanpa-arenas-upb"><img src="https://github.com/juanpa-arenas-upb.png?size=120" width="64" alt="juanpa-arenas-upb" /><br /><sub><b>juanpa-arenas-upb</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/Eraserheavy"><img src="https://github.com/Eraserheavy.png?size=120" width="64" alt="Eraserheavy" /><br /><sub><b>Eraserheavy</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/StonksUp"><img src="https://github.com/StonksUp.png?size=120" width="64" alt="StonksUp" /><br /><sub><b>StonksUp</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/josemora090525"><img src="https://github.com/josemora090525.png?size=120" width="64" alt="josemora090525" /><br /><sub><b>josemora090525</b></sub></a><br /><sub>Product Owner</sub></td>
+</tr></table>
 
-`Licensing pending project governance`. Este repositorio todavía no tiene una licencia asignada; su definición requiere autorización del gobierno del proyecto.
+**Team Beta**
+
+<table><tr>
+<td align="center" width="140"><a href="https://github.com/Lemoncreamyy"><img src="https://github.com/Lemoncreamyy.png?size=120" width="64" alt="Lemoncreamyy" /><br /><sub><b>Lemoncreamyy</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/jhostyn2024"><img src="https://github.com/jhostyn2024.png?size=120" width="64" alt="jhostyn2024" /><br /><sub><b>jhostyn2024</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/mateo181230-cmyk"><img src="https://github.com/mateo181230-cmyk.png?size=120" width="64" alt="mateo181230-cmyk" /><br /><sub><b>mateo181230-cmyk</b></sub></a><br /><sub>Product Owner</sub></td>
+<td align="center" width="140"><a href="https://github.com/Jalex-2"><img src="https://github.com/Jalex-2.png?size=120" width="64" alt="Jalex-2" /><br /><sub><b>Jalex-2</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/krypticslang"><img src="https://github.com/krypticslang.png?size=120" width="64" alt="krypticslang" /><br /><sub><b>krypticslang</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/MEDINAX-JUAN"><img src="https://github.com/MEDINAX-JUAN.png?size=120" width="64" alt="MEDINAX-JUAN" /><br /><sub><b>MEDINAX-JUAN</b></sub></a><br /><sub>Scrum Master</sub></td>
+</tr></table>
+
+**Team Gama**
+
+<table><tr>
+<td align="center" width="140"><a href="https://github.com/STICHWAR"><img src="https://github.com/STICHWAR.png?size=120" width="64" alt="STICHWAR" /><br /><sub><b>STICHWAR</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/Santiagovi2006"><img src="https://github.com/Santiagovi2006.png?size=120" width="64" alt="Santiagovi2006" /><br /><sub><b>Santiagovi2006</b></sub></a><br /><sub>Scrum Master</sub></td>
+<td align="center" width="140"><a href="https://github.com/GabrielSastoque"><img src="https://github.com/GabrielSastoque.png?size=120" width="64" alt="GabrielSastoque" /><br /><sub><b>GabrielSastoque</b></sub></a><br /><sub>Product Owner</sub></td>
+<td align="center" width="140"><a href="https://github.com/guishe2207"><img src="https://github.com/guishe2207.png?size=120" width="64" alt="guishe2207" /><br /><sub><b>guishe2207</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/xocamacho"><img src="https://github.com/xocamacho.png?size=120" width="64" alt="xocamacho" /><br /><sub><b>xocamacho</b></sub></a><br /><sub>Developer</sub></td>
+<td align="center" width="140"><a href="https://github.com/oscarsantoya"><img src="https://github.com/oscarsantoya.png?size=120" width="64" alt="oscarsantoya" /><br /><sub><b>oscarsantoya</b></sub></a><br /><sub>Developer</sub></td>
+</tr></table>
+
+## 📄 Licencia
+
+Código bajo [licencia MIT](LICENSE). El arte, el audio y la marca van aparte: su origen y condiciones están en el [inventario de recursos](docs/assets/inventario-activos.md). Proyecto académico de la Universidad Pontificia Bolivariana (UPB).
+
+---
+
+<div align="center">
+
+## 🇺🇸 English
+
+</div>
+
+**Nexus Battles VI** is a browser-based card RPG with turn-based battles, built by 18 students at Universidad Pontificia Bolivariana, Colombia from August to October 2026. Three Scrum teams delivered **12 services, one web app and its AWS infrastructure** across 15 repositories. This one holds the **web app**.
+
+- ⚔️ **Play online:** 1v1, 2v2 and 3v3 rooms, live chat and turn-based combat over WebSocket, against people or an AI opponent
+- 🗺️ **Missions and tournaments:** animated missions and double-elimination brackets
+- 🎒 **Collect and trade:** eight heroes, gear, a store with **simulated** payments and live auctions
+- 🏛️ **Back office:** products, roles, moderation, banners and the in-house chatbot
+- 🌍 **Four languages** and light and dark themes
+
+**Engineering highlights**
+
+- The app talks to a single origin; a reverse proxy routes to each service, so the frontend never learns the topology.
+- Access tokens stay in memory, and an `HttpOnly` cookie restores the session on reload.
+- The server is the authority: the browser only sends intentions, and Combat resolves every hit.
+- ESLint enforces the boundaries between features, and a script fails the build if a development view reaches production.
+
+**Run it:** `npm ci && npm run dev` with Node.js 24, then open any `/__dev` view [listed above](#-pruébalo-en-tu-equipo). They run on sample data, no backend needed.
+
+<details>
+<summary><b>All 15 repositories</b></summary>
+
+|     | Repository                                                                 | What it does                               | Data / tech     |
+| --- | -------------------------------------------------------------------------- | ------------------------------------------ | --------------- |
+| 🎮  | **Web** ← you are here                                                     | The app: everything the player sees        | React           |
+| 🔐  | [Account](https://github.com/Dabji/Nexus-Battle-Account)                   | Sign-up, sessions, second factor and roles | PostgreSQL      |
+| 🎒  | [Player-Inventory](https://github.com/Dabji/Nexus-Battle-Player-Inventory) | Heroes, gear, chests and inventory         | MongoDB         |
+| 📚  | [Catalog](https://github.com/Dabji/Nexus-Battle-Catalog)                   | Products, skills and their back office     | MongoDB         |
+| 🛒  | [Commerce](https://github.com/Dabji/Nexus-Battle-Commerce)                 | Cart, orders and simulated checkout        | PostgreSQL      |
+| ⚔️  | [Combat](https://github.com/Dabji/Nexus-Battle-Combat)                     | Turn-based battles, chat and combat AI     | MongoDB         |
+| 🗺️  | [Missions](https://github.com/Dabji/Nexus-Battle-Missions)                 | Missions, difficulties and rewards         | PostgreSQL      |
+| 🏆  | [Tournament](https://github.com/Dabji/Nexus-Battle-Tournament)             | Double-elimination tournaments             | PostgreSQL      |
+| 🔨  | [Auction](https://github.com/Dabji/Nexus-Battle-Auction)                   | Auctions, bids and auto-bid                | PostgreSQL      |
+| 💰  | [Wallet](https://github.com/Dabji/Nexus-Battle-Wallet)                     | Credits, holds and stakes                  | PostgreSQL      |
+| 💬  | [Community](https://github.com/Dabji/Nexus-Battle-Community)               | Comments, moderation and sanctions         | PostgreSQL      |
+| 🔔  | [Notifications](https://github.com/Dabji/Nexus-Battle-Notifications)       | In-app alerts and emails                   | MongoDB         |
+| 🤖  | [Chatbot](https://github.com/Dabji/Nexus-Battle-Chatbot)                   | In-house Python assistant, no LLM          | PostgreSQL      |
+| ☁️  | [Infrastructure](https://github.com/Dabji/Nexus-Battle-Infrastructure)     | AWS with Terraform, ADRs and deployment    | Terraform       |
+| 📋  | [Management](https://github.com/Dabji/Nexus-Battle-Management)             | Backlog, user stories and Scrum            | GitHub Projects |
+
+</details>
+
+Code under the [MIT License](LICENSE). Art, audio and branding are covered separately in the [asset inventory](docs/assets/inventario-activos.md). Academic project of the Universidad Pontificia Bolivariana (UPB).

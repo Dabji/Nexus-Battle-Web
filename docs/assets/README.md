@@ -96,9 +96,8 @@ Nunca se asigna una licencia por suposición. Si no existe evidencia documental 
 licencia o autorización de un recurso, dicho recurso permanece con `estado_verificacion` en
 `pendiente_de_verificacion` hasta que la evidencia exista.
 
-Una licencia desconocida no se convierte en una licencia inventada. El estado de licenciamiento
-declarado a nivel de repositorio, `Licensing pending project governance`, no autoriza a asignar
-MIT, Apache, GPL, Creative Commons ni ninguna otra licencia por cuenta propia a un activo concreto.
+Una licencia desconocida no se convierte en una licencia inventada. La licencia MIT del
+repositorio cubre el código; no autoriza a asignar MIT, Apache, GPL, Creative Commons ni ninguna otra licencia por cuenta propia a un activo concreto.
 
 ## Evidencia de aprobación visual y evidencia de licencia
 
@@ -241,8 +240,8 @@ Campos aprobados para cada entrada del inventario:
 
 ## Regla de licencia y autorización
 
-No existe una enumeración cerrada de licencias específicas en este documento, porque el proyecto
-declara actualmente `Licensing pending project governance` y porque la licencia aplicable a cada
+No existe una enumeración cerrada de licencias específicas en este documento, porque la licencia
+MIT del repositorio cubre solo el código y porque la licencia aplicable a cada
 activo depende de la evidencia real disponible para ese activo, no de una lista general.
 
 El nombre real de una licencia o autorización se registra en `licencia_o_autorizacion` únicamente
