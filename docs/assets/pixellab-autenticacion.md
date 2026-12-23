@@ -1,6 +1,6 @@
 # Procedencia de los activos de PixelLab de Autenticación, notificaciones y correos (EN-031)
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#460`
+Task: `Refs Dabji/Nexus-Battle-Management#460`
 
 Detalle de cada generación de PixelLab usada en `public/assets/auth/`, `public/assets/notifications/` y
 `public/assets/email/`. Es el respaldo de la entrada `pixellab-autenticacion` de

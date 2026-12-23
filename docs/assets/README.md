@@ -3,40 +3,40 @@
 Este documento define el proceso, el modelo de datos y las reglas de evidencia para registrar los
 activos visuales y multimedia externos utilizados por `Nexus-Battle-Web`.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#245`
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#246`
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#248`
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#249`
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#264`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#203`
+Task: `Refs Dabji/Nexus-Battle-Management#245`
+Task: `Refs Dabji/Nexus-Battle-Management#246`
+Task: `Refs Dabji/Nexus-Battle-Management#248`
+Task: `Refs Dabji/Nexus-Battle-Management#249`
+Task: `Refs Dabji/Nexus-Battle-Management#264`
+Enabler: `Refs Dabji/Nexus-Battle-Management#203`
 
 ## Propósito
 
-`EN-021 — Propiedad intelectual y licenciamiento de recursos` (`Nexus-Battle-VI/Nexus-Battle-Management#203`)
+`EN-021 — Propiedad intelectual y licenciamiento de recursos` (`Dabji/Nexus-Battle-Management#203`)
 exige un mecanismo verificable para seleccionar, registrar y utilizar recursos externos únicamente
 cuando sean propios, libres, autorizados o tengan una licencia compatible con el proyecto, y para
 conservar evidencia de procedencia, licencia o autorización y atribución cuando corresponda.
 
 `EN-021.1 — Definir y versionar el inventario de activos y licencias`
-(`Nexus-Battle-VI/Nexus-Battle-Management#245`) es la Task que deja disponible ese mecanismo en
+(`Dabji/Nexus-Battle-Management#245`) es la Task que deja disponible ese mecanismo en
 `Nexus-Battle-Web`: un inventario versionado en el que cada recurso visual o multimedia externo
 queda registrado antes de considerarse apto para su uso en el producto.
 
 `EN-021.2 — Consolidar los fundamentos visuales aprobados y su evidencia de procedencia`
-(`Nexus-Battle-VI/Nexus-Battle-Management#246`) continúa esa base documental: registra la evidencia
+(`Dabji/Nexus-Battle-Management#246`) continúa esa base documental: registra la evidencia
 de aprobación visual de las Foundations del Design System y deja constancia de qué fundamentos
 externos identificados en Figma están, o no, efectivamente incorporados al código de
 `Nexus-Battle-Web`, sin sustituir el procedimiento de registro ya definido por `EN-021.1`.
 
 `EN-021.4 — Organizar y documentar los Assets aprobados del producto`
-(`Nexus-Battle-VI/Nexus-Battle-Management#248`) consolida la página `05 — Assets` del Design System
+(`Dabji/Nexus-Battle-Management#248`) consolida la página `05 — Assets` del Design System
 como biblioteca controlada de Assets reutilizables, distinguiendo expresamente el estado de un
 recurso dentro del Design System del estado de ese mismo recurso en el código de
 `Nexus-Battle-Web`. `EN-021.4` no incorpora ningún recurso nuevo al producto ni modifica el
 procedimiento de registro definido por `EN-021.1`.
 
 `EN-021.5 — Auditar los recursos externos utilizados en prototipos y pantallas de las HUs`
-(`Nexus-Battle-VI/Nexus-Battle-Management#249`) audita qué recursos externos consumen realmente las
+(`Dabji/Nexus-Battle-Management#249`) audita qué recursos externos consumen realmente las
 pantallas de las Historias de Usuario en prediseño, distinguiendo los Components del Design System de
 los Assets externos que esos Components consumen. El corte versionado de esa auditoría, reauditable a
 medida que avanza el prediseño, se conserva en
@@ -44,7 +44,7 @@ medida que avanza el prediseño, se conserva en
 declara ningún recurso incorporado al producto por sí mismo.
 
 `EN-021.7 — Integrar técnicamente el Design System aprobado en Nexus-Battle-Web`
-(`Nexus-Battle-VI/Nexus-Battle-Management#264`) es la Task que incorpora realmente `Inter` y
+(`Dabji/Nexus-Battle-Management#264`) es la Task que incorpora realmente `Inter` y
 `Lucide` al código de `Nexus-Battle-Web`, mediante paquetes npm autohospedados y un punto único y
 controlado de consumo de iconografía. A partir de `EN-021.7`, ambos recursos dejan de estar en
 estado `NOT IMPLEMENTED` en Web y generan su correspondiente entrada en
@@ -96,9 +96,8 @@ Nunca se asigna una licencia por suposición. Si no existe evidencia documental 
 licencia o autorización de un recurso, dicho recurso permanece con `estado_verificacion` en
 `pendiente_de_verificacion` hasta que la evidencia exista.
 
-Una licencia desconocida no se convierte en una licencia inventada. El estado de licenciamiento
-declarado a nivel de repositorio, `Licensing pending project governance`, no autoriza a asignar
-MIT, Apache, GPL, Creative Commons ni ninguna otra licencia por cuenta propia a un activo concreto.
+Una licencia desconocida no se convierte en una licencia inventada. La licencia MIT del
+repositorio cubre el código; no autoriza a asignar MIT, Apache, GPL, Creative Commons ni ninguna otra licencia por cuenta propia a un activo concreto.
 
 ## Evidencia de aprobación visual y evidencia de licencia
 
@@ -241,8 +240,8 @@ Campos aprobados para cada entrada del inventario:
 
 ## Regla de licencia y autorización
 
-No existe una enumeración cerrada de licencias específicas en este documento, porque el proyecto
-declara actualmente `Licensing pending project governance` y porque la licencia aplicable a cada
+No existe una enumeración cerrada de licencias específicas en este documento, porque la licencia
+MIT del repositorio cubre solo el código y porque la licencia aplicable a cada
 activo depende de la evidencia real disponible para ese activo, no de una lista general.
 
 El nombre real de una licencia o autorización se registra en `licencia_o_autorizacion` únicamente
@@ -331,12 +330,12 @@ ya registrado o sobre uno nuevo:
 Toda modificación de este documento o de `docs/assets/inventario-activos.md` debe poder trazarse
 hacia:
 
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#245`
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#246`
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#248`
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#249`
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#264`
-- Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#203`
+- Task: `Refs Dabji/Nexus-Battle-Management#245`
+- Task: `Refs Dabji/Nexus-Battle-Management#246`
+- Task: `Refs Dabji/Nexus-Battle-Management#248`
+- Task: `Refs Dabji/Nexus-Battle-Management#249`
+- Task: `Refs Dabji/Nexus-Battle-Management#264`
+- Enabler: `Refs Dabji/Nexus-Battle-Management#203`
 
 Se utiliza siempre el nombre completo del repositorio al referenciar estos números, porque
 `Nexus-Battle-Web` no es la fuente de verdad de las Issues y una referencia corta como `#245`
@@ -345,7 +344,7 @@ apuntaría a una Issue local inexistente o equivocada.
 ## Relación con fuentes externas
 
 El Design System de `Nexus Battles VI` se administra externamente en Figma. `EN-021.2`
-(`Refs Nexus-Battle-VI/Nexus-Battle-Management#246`) amplió la auditoría de este inventario a la
+(`Refs Dabji/Nexus-Battle-Management#246`) amplió la auditoría de este inventario a la
 página `02 — Foundations` de ese archivo, inspeccionada directamente en modo lectura. Esa inspección
 identificó dos fundamentos externos propuestos en Foundations que todavía no están incorporados al
 código de `Nexus-Battle-Web`:
@@ -379,7 +378,7 @@ el mismo procedimiento y el mismo modelo de datos descritos en este documento.
 
 ## Consolidación de 05 — Assets (EN-021.4)
 
-`EN-021.4` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#248`) amplió la auditoría a la página
+`EN-021.4` (`Refs Dabji/Nexus-Battle-Management#248`) amplió la auditoría a la página
 `05 — Assets` del Design System. Esa página mantiene una biblioteca controlada de Assets, limitada
 actualmente a dos familias justificadas por Assets reales — `Typography / Licensing Reference` e
 `Iconography` — sin crear categorías vacías de Brand, Logos, Images, Illustrations, Graphic
@@ -413,7 +412,7 @@ recurso al frontend ni modifica el procedimiento de registro definido por `EN-02
 
 ## Incorporación técnica real (EN-021.7)
 
-`EN-021.7` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#264`) incorporó realmente `Inter` y
+`EN-021.7` (`Refs Dabji/Nexus-Battle-Management#264`) incorporó realmente `Inter` y
 `Lucide` al código de `Nexus-Battle-Web`:
 
 - `Inter` se integra mediante el paquete npm `@fontsource-variable/inter` (autohospedado, sin CDN ni

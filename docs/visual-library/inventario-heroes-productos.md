@@ -4,17 +4,17 @@ Fuente de verdad versionada del inventario funcional aprobado de héroes, accion
 armaduras, ítems y habilidades épicas de `Nexus Battles VI`, tal como será consumido por la futura
 biblioteca visual de `EN-026`.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#268`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#263`
+Task: `Refs Dabji/Nexus-Battle-Management#268`
+Enabler: `Refs Dabji/Nexus-Battle-Management#263`
 
 ## Propósito
 
 `EN-026 — Sistema visual y biblioteca de héroes, equipamiento e ítems`
-(`Nexus-Battle-VI/Nexus-Battle-Management#263`) requiere una fuente técnica, trazable y extensible del
+(`Dabji/Nexus-Battle-Management#263`) requiere una fuente técnica, trazable y extensible del
 inventario aprobado de héroes y productos, previa a cualquier trabajo de representación visual.
 
 `EN-026.1 — Auditar y versionar el inventario visual oficial de héroes y productos`
-(`Nexus-Battle-VI/Nexus-Battle-Management#268`) es la Task que audita el estado real del repositorio y
+(`Dabji/Nexus-Battle-Management#268`) es la Task que audita el estado real del repositorio y
 deja versionado ese inventario. **Esta Task no produce recursos visuales, no define la arquitectura de
 la biblioteca visual y no instala Three.js.** Esos alcances corresponden a `EN-026.2`, `EN-026.3`,
 `EN-026.4` y `EN-026.5`, respectivamente.
@@ -45,8 +45,8 @@ La jerarquía de fuentes de verdad para esta Task es:
 
 1. Mediación Docente de Proyecto Integrador II (contenido funcional aprobado, secciones 6.1.1, 6.1.2,
    Tablas 5 a 20).
-2. `EN-026` (`Nexus-Battle-VI/Nexus-Battle-Management#263`) para el alcance del Enabler.
-3. `EN-026.1` (`Nexus-Battle-VI/Nexus-Battle-Management#268`) para el alcance concreto de esta Task.
+2. `EN-026` (`Dabji/Nexus-Battle-Management#263`) para el alcance del Enabler.
+3. `EN-026.1` (`Dabji/Nexus-Battle-Management#268`) para el alcance concreto de esta Task.
 4. Arquitectura y convenciones vigentes de `Nexus-Battle-Web`.
 
 **Limitación registrada explícitamente**: el archivo fuente de la Mediación Docente no está disponible

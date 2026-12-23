@@ -2,7 +2,7 @@
 
 Trazabilidad: `RF-75` → Management `#60` → Task HU-75.3 `#385` → `MissionDifficultyPicker`.
 
-La HU pide que el jugador elija el nivel de dificultad al matricular una misión y vea un mensaje explicativo cuando no cumple la progresión. Este documento describe la parte de interfaz y dice qué falta para verla en el producto. La regla de desbloqueo es de Missions: su consulta está implementada desde [Missions #9](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/9) y el [contrato HU-75 actualizado](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/154) está en revisión en Infrastructure.
+La HU pide que el jugador elija el nivel de dificultad al matricular una misión y vea un mensaje explicativo cuando no cumple la progresión. Este documento describe la parte de interfaz y dice qué falta para verla en el producto. La regla de desbloqueo es de Missions: su consulta está implementada desde [Missions #9](https://github.com/Dabji/Nexus-Battle-Missions/pull/9) y el [contrato HU-75 actualizado](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/154) está en revisión en Infrastructure.
 
 ## Qué hay
 
@@ -49,9 +49,9 @@ La rejilla usa `repeat(auto-fit, minmax(12rem, 1fr))`, sin breakpoints propios. 
 
 ## Qué falta para verlo en el producto
 
-| Pendiente                                                                  | Depende de                                                                              |
-| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Montar `MissionDifficultyPicker` en el detalle y la matrícula de la misión | HU-70.3 (#367)                                                                          |
-| Enviar `difficulty` al matricular y mostrar el `422 PROGRESSION_LOCKED`    | HU-70.2 (#366) y HU-70.3                                                                |
-| Tener el endpoint desplegado                                               | HU-75.2, [Missions #9](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/9) |
-| Ver niveles desbloqueados por progreso real                                | HU-72, que registra los niveles completados                                             |
+| Pendiente                                                                  | Depende de                                                                    |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Montar `MissionDifficultyPicker` en el detalle y la matrícula de la misión | HU-70.3 (#367)                                                                |
+| Enviar `difficulty` al matricular y mostrar el `422 PROGRESSION_LOCKED`    | HU-70.2 (#366) y HU-70.3                                                      |
+| Tener el endpoint desplegado                                               | HU-75.2, [Missions #9](https://github.com/Dabji/Nexus-Battle-Missions/pull/9) |
+| Ver niveles desbloqueados por progreso real                                | HU-72, que registra los niveles completados                                   |

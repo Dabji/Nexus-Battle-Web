@@ -25,7 +25,7 @@ resultado; por eso no registra el formulario firmado, la URL temporal, el JWT
 ni el binario.
 
 El contrato completo y los controles de infraestructura están en
-[`catalog-product-assets-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/catalog-product-assets-v1.md)
+[`catalog-product-assets-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/catalog-product-assets-v1.md)
 y ADR-016 de Infrastructure.
 
 ## Pruebas

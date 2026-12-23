@@ -1,6 +1,6 @@
 # Procedencia de los activos de PixelLab del armazón (EN-031)
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#460`
+Task: `Refs Dabji/Nexus-Battle-Management#460`
 
 Detalle de cada generación de PixelLab usada en `public/assets/shell/`: el mundo vivo de fondo y los iconos de la navegación.
 Es el respaldo de la entrada `pixellab-shell` de [`inventario-activos.md`](./inventario-activos.md).

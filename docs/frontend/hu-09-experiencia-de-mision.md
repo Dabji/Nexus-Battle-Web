@@ -1,11 +1,11 @@
 # HU-09 - Experiencia por derrota de un rival (interfaz del informe de misión)
 
-Trazabilidad: `HU-09` → Management [`#18`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/18) → Task de Web [`#443`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/443) → `api`, `missionReport`, `useMissionReport`, `experiencePresentation`, `MissionExperiencePanel` y `MissionReportPage`.
+Trazabilidad: `HU-09` → Management [`#18`](https://github.com/Dabji/Nexus-Battle-Management/issues/18) → Task de Web [`#443`](https://github.com/Dabji/Nexus-Battle-Management/issues/443) → `api`, `missionReport`, `useMissionReport`, `experiencePresentation`, `MissionExperiencePanel` y `MissionReportPage`.
 
 La HU acredita experiencia al héroe por **cada NPC derrotado** en una misión: una tirada `1d8` por derrota, `10 × 1,2^(1d8)` de experiencia, acreditada en Player/Inventory. Este documento describe **solo la interfaz**. La tirada es de **Combat** (`ADR-021`), el cálculo y la coordinación de **Missions**, la acreditación y el nivel de **Player/Inventory** (`ADR-019`, tabla de HU-08); el contrato está en
-[`docs/contracts/hu-09-experience-reward-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-09-experience-reward-v1.md)
+[`docs/contracts/hu-09-experience-reward-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-09-experience-reward-v1.md)
 de Infrastructure y el detalle de Missions en
-[`docs/hu-09-experiencia.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/blob/develop/docs/hu-09-experiencia.md).
+[`docs/hu-09-experiencia.md`](https://github.com/Dabji/Nexus-Battle-Missions/blob/develop/docs/hu-09-experiencia.md).
 
 ## Qué hace la interfaz (y qué no)
 
