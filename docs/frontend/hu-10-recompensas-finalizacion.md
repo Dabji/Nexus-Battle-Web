@@ -1,11 +1,11 @@
 # HU-10 - Recompensas de finalización de misión (interfaz del informe de misión)
 
-Trazabilidad: `HU-10` → Management [`#19`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/19) → Task de Web [`#456`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/456) → `api`, `missionReport`, `missionPresentation`, `completionRewardPresentation`, `useMissionReport` y `MissionReportPage`.
+Trazabilidad: `HU-10` → Management [`#19`](https://github.com/Dabji/Nexus-Battle-Management/issues/19) → Task de Web [`#456`](https://github.com/Dabji/Nexus-Battle-Management/issues/456) → `api`, `missionReport`, `missionPresentation`, `completionRewardPresentation`, `useMissionReport` y `MissionReportPage`.
 
 La HU liquida recompensas por **terminar la misión** (completada o fallida): experiencia de finalización, créditos y productos. Este documento describe **solo la interfaz**. La decisión de qué se debe la toma `CompletionRewardPolicy` de Missions sobre el contenido congelado de la ejecución; la entrega la coordina Missions llamando a Player/Inventory (XP y producto) y a Wallet (créditos); el contrato está en
-[`docs/contracts/hu-10-mission-completion-reward-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-10-mission-completion-reward-v1.md)
+[`docs/contracts/hu-10-mission-completion-reward-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-10-mission-completion-reward-v1.md)
 de Infrastructure y el detalle de la liquidación en Missions
-[`PR #30`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/30).
+[`PR #30`](https://github.com/Dabji/Nexus-Battle-Missions/pull/30).
 
 ## HU-09 y HU-10 son historias distintas
 

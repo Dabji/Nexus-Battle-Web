@@ -1,10 +1,10 @@
 # Integración de E-commerce con Catalog canónico
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#30
-Refs Nexus-Battle-VI/Nexus-Battle-Management#31
-Refs Nexus-Battle-VI/Nexus-Battle-Management#32
-Refs Nexus-Battle-VI/Nexus-Battle-Management#33
-Refs Nexus-Battle-VI/Nexus-Battle-Management#35
+Refs Dabji/Nexus-Battle-Management#30
+Refs Dabji/Nexus-Battle-Management#31
+Refs Dabji/Nexus-Battle-Management#32
+Refs Dabji/Nexus-Battle-Management#33
+Refs Dabji/Nexus-Battle-Management#35
 
 ## Entrada y contratos
 

@@ -3,9 +3,9 @@
 Arquitectura mínima, versionada y extensible para identificar, organizar, resolver y reutilizar
 técnicamente los recursos visuales de héroes y productos de `Nexus Battles VI`.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#269`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#263`
-Depende de: `Refs Nexus-Battle-VI/Nexus-Battle-Management#268`
+Task: `Refs Dabji/Nexus-Battle-Management#269`
+Enabler: `Refs Dabji/Nexus-Battle-Management#263`
+Depende de: `Refs Dabji/Nexus-Battle-Management#268`
 (`docs/visual-library/inventario-heroes-productos.md`)
 
 ## Propósito

@@ -3,11 +3,11 @@
 Fuente de verdad versionada de los activos visuales y multimedia externos utilizados por
 `Nexus-Battle-Web`.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#245`
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#246`
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#248`
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#264`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#203`
+Task: `Refs Dabji/Nexus-Battle-Management#245`
+Task: `Refs Dabji/Nexus-Battle-Management#246`
+Task: `Refs Dabji/Nexus-Battle-Management#248`
+Task: `Refs Dabji/Nexus-Battle-Management#264`
+Enabler: `Refs Dabji/Nexus-Battle-Management#203`
 
 El modelo de datos, los valores controlados y el procedimiento de registro están definidos en
 [`docs/assets/README.md`](./README.md). Toda entrada añadida a este documento debe seguir ese
@@ -19,7 +19,7 @@ La auditoría técnica realizada para `EN-021.1` no encontró activos externos r
 actualmente en `Nexus-Battle-Web` que requieran registro. Por ese motivo, el inventario se deja
 publicado y versionado, listo para recibir entradas, sin filas de datos.
 
-`EN-021.2` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#246`) amplió la auditoría a la página
+`EN-021.2` (`Refs Dabji/Nexus-Battle-Management#246`) amplió la auditoría a la página
 `02 — Foundations` del Design System en Figma e identificó dos fundamentos externos propuestos allí:
 la familia tipográfica `Inter` y la librería de iconos `Lucide`. Ninguno de los dos está incorporado
 actualmente al código de `Nexus-Battle-Web`: la tipografía en uso sigue siendo la del sistema
@@ -32,7 +32,7 @@ Design System (color, spacing, radios, tipografía como escala, elevaciones) son
 expresadas como configuración y no se tratan como activos externos únicamente por estar definidos en
 Figma.
 
-`EN-021.4` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#248`) consolidó la página `05 — Assets`
+`EN-021.4` (`Refs Dabji/Nexus-Battle-Management#248`) consolidó la página `05 — Assets`
 del Design System como biblioteca controlada, incluyendo un catálogo de 71 Icon Masters de `Lucide`
 organizados en 7 familias semánticas y la corrección de su estado documental para distinguir
 `Design System: IMPLEMENTED / IN REVIEW` de `Nexus-Battle-Web: NOT IMPLEMENTED`. Esa consolidación
@@ -43,7 +43,7 @@ exclusivamente en este repositorio; cuando `Inter`, `Lucide` u otro recurso de `
 incorpore realmente al código, deberá registrarse en el mismo incremento o Pull Request que realice
 dicha incorporación, mediante una Task separada dentro del Enabler `EN-021`.
 
-`EN-021.7` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#264`) incorporó realmente `Inter` y
+`EN-021.7` (`Refs Dabji/Nexus-Battle-Management#264`) incorporó realmente `Inter` y
 `Lucide` al código de `Nexus-Battle-Web` mediante paquetes npm autohospedados, sin dependencia de
 red en tiempo de ejecución. Por tratarse de la primera incorporación técnica real de un recurso
 externo, este inventario deja de estar vacío a partir de las dos entradas siguientes.
@@ -58,7 +58,7 @@ externo, este inventario deja de estar vacío a partir de las dos entradas sigui
 
 ### Arte generado con PixelLab para Misiones (EN-031)
 
-`EN-031` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#460`) incorpora arte pixel generado con
+`EN-031` (`Refs Dabji/Nexus-Battle-Management#460`) incorpora arte pixel generado con
 PixelLab para el remaster visual de Misiones: fondos de pantalla, escenas de misión, ornamentos de
 interfaz, iconos y sprites de enemigos, jefes y Másteres en `public/assets/missions/`. La entrada
 `pixellab-autenticacion` cubre del mismo modo el arte de Autenticación, notificaciones y correos

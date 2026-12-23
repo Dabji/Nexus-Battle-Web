@@ -1,6 +1,6 @@
 # Procedencia de los activos de PixelLab de Misiones (EN-031)
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#460`
+Task: `Refs Dabji/Nexus-Battle-Management#460`
 
 Detalle de cada generacion de PixelLab usada en `public/assets/missions/`. Es el respaldo de la
 entrada `pixellab-misiones` de [`inventario-activos.md`](./inventario-activos.md). Los ficheros publicados

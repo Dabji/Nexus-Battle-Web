@@ -42,4 +42,4 @@ Los listados respetan la paginación del backend. Ninguna petición acepta `user
 
 Commit propuesto: `feat(web): add personal auction activity panel HU-89`
 
-Trazabilidad: `Refs Nexus-Battle-VI/Nexus-Battle-Management#520` y `Closes Nexus-Battle-VI/Nexus-Battle-Management#547`.
+Trazabilidad: `Refs Dabji/Nexus-Battle-Management#520` y `Closes Dabji/Nexus-Battle-Management#547`.

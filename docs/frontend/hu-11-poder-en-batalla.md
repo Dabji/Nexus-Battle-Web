@@ -6,7 +6,7 @@ La HU pide que el nuevo valor del Poder «se muestre actualizado al jugador dura
 misión». Este documento describe la parte de interfaz y dice qué falta para verla en una batalla
 real. La regla (gastar, +2 por turno, restaurar al terminar el combate) es de Combat, y su
 especificación está en
-[`docs/hu-11-power.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-11-power.md)
+[`docs/hu-11-power.md`](https://github.com/Dabji/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-11-power.md)
 de Player/Inventory.
 
 ## Qué hay

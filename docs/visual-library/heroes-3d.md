@@ -7,9 +7,9 @@ Three.js. Complementa, sin repetir, `docs/visual-library/arquitectura-biblioteca
 (EN-026.2): este documento explica las decisiones propias de esta Task; el diseño general de la
 biblioteca visual (identificadores, categorías, resolución, fallback) sigue documentado allí.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#270`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#263`
-Depende de: `Refs Nexus-Battle-VI/Nexus-Battle-Management#268` y `#269`
+Task: `Refs Dabji/Nexus-Battle-Management#270`
+Enabler: `Refs Dabji/Nexus-Battle-Management#263`
+Depende de: `Refs Dabji/Nexus-Battle-Management#268` y `#269`
 Base evaluada: `origin/develop` en `fd2c2c3a5a2ea5912d680dc746b854103fe82e42`
 
 ## Alcance

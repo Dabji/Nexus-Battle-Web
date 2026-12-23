@@ -9,9 +9,9 @@ Complementa, sin repetir, `docs/visual-library/arquitectura-biblioteca-visual.md
 Task; el diseño general de la biblioteca visual (identificadores, categorías, resolución, fallback)
 sigue documentado en `arquitectura-biblioteca-visual.md`, y no se modificó.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#271`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#263`
-Depende de: `Refs Nexus-Battle-VI/Nexus-Battle-Management#268` (`EN-026.1`), `#269` (`EN-026.2`) y `#270`
+Task: `Refs Dabji/Nexus-Battle-Management#271`
+Enabler: `Refs Dabji/Nexus-Battle-Management#263`
+Depende de: `Refs Dabji/Nexus-Battle-Management#268` (`EN-026.1`), `#269` (`EN-026.2`) y `#270`
 (`EN-026.3`, para reutilización cromática)
 Base evaluada: `origin/develop` en `21ac67d6035c3d0fb7c1c2c3e251915596ed06cc`
 

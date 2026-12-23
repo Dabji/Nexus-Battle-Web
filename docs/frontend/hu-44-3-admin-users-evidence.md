@@ -2,9 +2,9 @@
 
 Trazabilidad:
 
-- HU: `Nexus-Battle-VI/Nexus-Battle-Management#38`
-- Implementación Web: `Nexus-Battle-VI/Nexus-Battle-Management#121`
-- Verificación relacionada: `Nexus-Battle-VI/Nexus-Battle-Management#127`
+- HU: `Dabji/Nexus-Battle-Management#38`
+- Implementación Web: `Dabji/Nexus-Battle-Management#121`
+- Verificación relacionada: `Dabji/Nexus-Battle-Management#127`
 
 ## Alcance verificado
 

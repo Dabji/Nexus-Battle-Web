@@ -4,15 +4,15 @@ Este documento consolida la evidencia reproducible de verificación de `RNF-07` 
 candidata de `Nexus-Battle-Web` descrita abajo, conforme al contrato definido en
 [`docs/frontend/base-responsive.md`](./base-responsive.md).
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#267`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#195`
+Task: `Refs Dabji/Nexus-Battle-Management#267`
+Enabler: `Refs Dabji/Nexus-Battle-Management#195`
 RNF: `RNF-07`
 
 ## Versión evaluada
 
 | Campo                   | Valor                                                                                  |
 | ----------------------- | -------------------------------------------------------------------------------------- |
-| Repositorio             | `Nexus-Battle-VI/Nexus-Battle-Web`                                                     |
+| Repositorio             | `Dabji/Nexus-Battle-Web`                                                               |
 | Rama de verificación    | `test/en-007-3-verificar-rnf-07-evidencia-responsive`                                  |
 | Base evaluada           | `origin/develop`                                                                       |
 | SHA evaluado            | `b4b1c9e8dffdb8cca6a245f203cc4bd4cc29188d`                                             |
@@ -158,8 +158,8 @@ contenedor de contenido de `1024px`).
 
 ## Trazabilidad
 
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#267`
-- Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#195`
+- Task: `Refs Dabji/Nexus-Battle-Management#267`
+- Enabler: `Refs Dabji/Nexus-Battle-Management#195`
 - RNF: `RNF-07`
 - Contrato aplicado: [`docs/frontend/base-responsive.md`](./base-responsive.md)
 
