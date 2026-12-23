@@ -4,10 +4,7 @@ import { fetchOwnedItems, type OwnedInventoryItem } from '@/features/player-inve
 import { queryKeys } from '@/shared/query-keys'
 
 const isPublishable = (item: OwnedInventoryItem): boolean =>
-  item.quantity > 0 &&
-  item.product !== null &&
-  item.product.lifecycleStatus === 'ACTIVE' &&
-  !item.product.premium
+  item.quantity > 0 && item.product?.lifecycleStatus === 'ACTIVE' && !item.product.premium
 
 /**
  * La publicación no es el visor paginado de inventario: debe poder seleccionar

@@ -149,8 +149,7 @@ export const BattleScreen = ({
     spectator?.teamNames[opponents[0]?.teamLabel ?? ''] ?? t('battle:battle.rival')
   const isCurrent = (entry: TurnOrderEntry): boolean =>
     !finished && entry.position === battle.currentTurn.position
-  const isSelf = (entry: TurnOrderEntry): boolean =>
-    self !== null && entry.position === self.position
+  const isSelf = (entry: TurnOrderEntry): boolean => entry.position === self?.position
   const reconnecting = connection === 'reconnecting' || (connection === 'open' && !synced)
   const withHealth = hasCombatState(battle)
   const healthOf = (entry: TurnOrderEntry): HealthView | null | undefined =>
@@ -177,7 +176,7 @@ export const BattleScreen = ({
     combat !== undefined &&
     targets.some((candidate) => candidate.position === entry.position)
   const isTargetSelectedEntry = (entry: TurnOrderEntry): boolean =>
-    selectedTarget !== null && entry.position === selectedTarget.position
+    entry.position === selectedTarget?.position
   const onSelectTarget = (entry: TurnOrderEntry): void => {
     setChosenKey(keyOf({ teamLabel: entry.teamLabel, seat: entry.seat }))
   }
