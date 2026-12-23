@@ -5,9 +5,9 @@
 Adaptación de los dos mockups de Figma entregados (pantalla de jugador
 "Novedades del catálogo" y pantalla de administración "Banner informativo")
 al `AppLayout` real, con el backend ya implementado en
-[Notifications#20-24](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications),
-[Catalog#51](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/51)
-e [Infrastructure#93-97](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure).
+[Notifications#20-24](https://github.com/Dabji/Nexus-Battle-Notifications),
+[Catalog#51](https://github.com/Dabji/Nexus-Battle-Catalog/pull/51)
+e [Infrastructure#93-97](https://github.com/Dabji/Nexus-Battle-Infrastructure).
 
 1. **Dos adaptaciones deliberadas del mockup, no invenciones.**
    - El Light/Dark que el mockup dibuja _dentro_ de cada pantalla NO se

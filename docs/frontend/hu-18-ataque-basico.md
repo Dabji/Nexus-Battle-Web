@@ -1,11 +1,11 @@
 # HU-18 — Ataque básico (interfaz)
 
-Trazabilidad: `RF-18` → Management [`#62`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/62) → Task de Web [`#411`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/411) → `AttackPanel`, `HealthBar` y `useBattleRealtime`.
+Trazabilidad: `RF-18` → Management [`#62`](https://github.com/Dabji/Nexus-Battle-Management/issues/62) → Task de Web [`#411`](https://github.com/Dabji/Nexus-Battle-Management/issues/411) → `AttackPanel`, `HealthBar` y `useBattleRealtime`.
 
 La HU pide que quien tiene el turno ataque a **un** objetivo, que el resultado (Ataque contra Defensa, efecto, daño y Vida) lo resuelva el servidor y que ambos clientes vean el resultado y el turno siguiente. Este documento describe **solo la interfaz**. Las reglas, el orden de sorteos, la idempotencia y la persistencia son de **Combat**; el contrato está en
-[`docs/contracts/hu-18-basic-attack-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-18-basic-attack-v1.md)
+[`docs/contracts/hu-18-basic-attack-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-18-basic-attack-v1.md)
 de Infrastructure y el detalle del servidor en
-[`docs/hu-18-basic-attack.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/blob/develop/docs/hu-18-basic-attack.md)
+[`docs/hu-18-basic-attack.md`](https://github.com/Dabji/Nexus-Battle-Combat/blob/develop/docs/hu-18-basic-attack.md)
 de Combat.
 
 ## Qué hace la interfaz (y qué no)

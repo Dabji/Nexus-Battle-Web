@@ -1,6 +1,6 @@
 # Procedencia de los activos de PixelLab de la Consola del Consejo (EN-031)
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#460`
+Task: `Refs Dabji/Nexus-Battle-Management#460`
 
 Este documento detalla cada generación de PixelLab usada en `public/assets/admin/`: la escena del salón y los iconos de las secciones de administración.
 Es el respaldo de la entrada `pixellab-consejo` de [`inventario-activos.md`](./inventario-activos.md).

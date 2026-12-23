@@ -59,4 +59,4 @@ Vitest emite avisos conocidos de JSDOM porque no implementa `HTMLCanvasElement.g
 
 Commit propuesto: `test(web): validate HU-89 session isolation and security`
 
-Trazabilidad: `Refs Nexus-Battle-VI/Nexus-Battle-Management#520` y `Closes Nexus-Battle-VI/Nexus-Battle-Management#548`.
+Trazabilidad: `Refs Dabji/Nexus-Battle-Management#520` y `Closes Dabji/Nexus-Battle-Management#548`.

@@ -1,20 +1,20 @@
 # Auditoría de recursos externos en HUs
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#249`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#203`
+Task: `Refs Dabji/Nexus-Battle-Management#249`
+Enabler: `Refs Dabji/Nexus-Battle-Management#203`
 
 Dependencias documentales relevantes:
 
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#245`
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#246`
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#248`
+- Task: `Refs Dabji/Nexus-Battle-Management#245`
+- Task: `Refs Dabji/Nexus-Battle-Management#246`
+- Task: `Refs Dabji/Nexus-Battle-Management#248`
 
 ## Propósito
 
 Este documento registra el estado de auditoría de los recursos externos observados en los
 prediseños/pantallas de Historias de Usuario (HUs) de `Nexus Battles VI`, en el marco de
 `EN-021.5 — Auditar los recursos externos utilizados en prototipos y pantallas de las HUs`
-(`Nexus-Battle-VI/Nexus-Battle-Management#249`).
+(`Dabji/Nexus-Battle-Management#249`).
 
 Este documento **no sustituye el inventario de activos**. `docs/assets/inventario-activos.md`
 continúa siendo la fuente versionada del inventario real de Assets incorporados al producto. Este
@@ -33,7 +33,7 @@ Cuando el prediseño avance, este mismo documento debe actualizarse siguiendo la
 **Nota de seguimiento (`EN-021.7`)**: los hallazgos de este corte describen el estado de Inter y
 Lucide/`Icons/Chevron Down` tal como existían en Figma y en Web el `2026-08-23`, incluyendo
 `Estado en Web: NOT IMPLEMENTED` para ambos. Esos hallazgos no se modifican aquí. Posteriormente,
-`EN-021.7` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#264`) incorporó ambos recursos realmente al
+`EN-021.7` (`Refs Dabji/Nexus-Battle-Management#264`) incorporó ambos recursos realmente al
 código de `Nexus-Battle-Web`; el estado vigente se documenta en `docs/assets/README.md`, sección
 "Incorporación técnica real (EN-021.7)", y en las dos entradas correspondientes de
 `docs/assets/inventario-activos.md`.
