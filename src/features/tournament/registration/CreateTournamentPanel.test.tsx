@@ -42,7 +42,9 @@ describe('configuración administrativa sin tarifas inventadas', () => {
     expect(screen.getByRole('radio', { name: /Prueba gratuita/u })).toBeChecked()
     expect(screen.getByLabelText(/Apertura de inscripción/u)).not.toBeVisible()
     await user.type(screen.getByRole('textbox', { name: 'Nombre del torneo' }), 'Compañeros')
-    const start = '2026-10-20T18:00'
+    // Relativa a hoy: una fecha fija deja de ser futura y el formulario la rechaza.
+    const nextWeek = new Date(Date.now() + 7 * 24 * 60 * 60_000)
+    const start = `${String(nextWeek.getFullYear())}-${String(nextWeek.getMonth() + 1).padStart(2, '0')}-${String(nextWeek.getDate()).padStart(2, '0')}T18:00`
     await user.clear(screen.getByLabelText(/Inicio del torneo/u))
     await user.type(screen.getByLabelText(/Inicio del torneo/u), start)
     await user.click(screen.getByRole('button', { name: 'Crear torneo de prueba' }))

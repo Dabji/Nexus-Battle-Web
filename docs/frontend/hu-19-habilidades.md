@@ -1,11 +1,11 @@
 # HU-19 — Habilidades, Poder y recarga (interfaz)
 
-Trazabilidad: `RF-19` → Management [`#63`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/63) → Task de Web [`#415`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/415) → `SkillList`, `skillIntent`, `skillPresentation` y `useBattleRealtime`.
+Trazabilidad: `RF-19` → Management [`#63`](https://github.com/Dabji/Nexus-Battle-Management/issues/63) → Task de Web [`#415`](https://github.com/Dabji/Nexus-Battle-Management/issues/415) → `SkillList`, `skillIntent`, `skillPresentation` y `useBattleRealtime`.
 
 La HU pide que quien tiene el turno **ejecute una habilidad** contra un objetivo, que el servidor valide el Poder y la recarga, resuelva el resultado y lo difunda a ambos clientes. Este documento describe **solo la interfaz**. Las reglas, el orden de sorteos, la idempotencia y la persistencia son de **Combat**; el contrato está en
-[`docs/contracts/hu-19-skills-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-19-skills-v1.md)
+[`docs/contracts/hu-19-skills-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-19-skills-v1.md)
 de Infrastructure y el detalle del servidor en
-[`docs/hu-19-skills.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/blob/develop/docs/hu-19-skills.md)
+[`docs/hu-19-skills.md`](https://github.com/Dabji/Nexus-Battle-Combat/blob/develop/docs/hu-19-skills.md)
 de Combat.
 
 > **La habilidad ÉPICA no está en esta entrega.** Depende de HU-31 (#78): hoy no existe una fuente que diga cuál épica está activa, y el Catalog v1 solo admite un efecto específico por épica. La interfaz **no** tiene botón de épica y lo dice en texto. Ver «Épica».

@@ -1,7 +1,7 @@
 # TASK 68.5 — Interfaz de seguimiento y aceptación
 
 Historia: HU-68 — Lista de seguimiento de subastas.  
-Referencia: `Refs Nexus-Battle-VI/Nexus-Battle-Management#53`.
+Referencia: `Refs Dabji/Nexus-Battle-Management#53`.
 
 ## Resultado funcional
 
@@ -66,4 +66,4 @@ Todas las métricas superan RNF-16 (80 %).
 - Ruta de desarrollo para revisar la pantalla real con respuestas simuladas, sin autenticación ni servicios externos.
 
 Commit: `feat(web): add auction watchlist experience #TASK-68.5`.  
-PR: https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/125
+PR: https://github.com/Dabji/Nexus-Battle-Web/pull/125

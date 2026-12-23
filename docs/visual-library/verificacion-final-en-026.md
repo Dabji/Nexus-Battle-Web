@@ -6,8 +6,8 @@ extensible, respeta licenciamiento, no contiene contenido inventado y mantiene l
 No duplica el contenido de `arquitectura-biblioteca-visual.md`, `heroes-3d.md` ni `productos-2d.md`:
 los referencia y consolida evidencia final sobre ellos.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#272`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#263`
+Task: `Refs Dabji/Nexus-Battle-Management#272`
+Enabler: `Refs Dabji/Nexus-Battle-Management#263`
 Base evaluada: `origin/develop` en `75fe9fe34381dc617c9e6014ca05c9507634c76d`
 
 Esta Task es de **validación y evidencia**. No agrega funcionalidad visual nueva. El único cambio de

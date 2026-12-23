@@ -3,19 +3,19 @@
 Este documento define y versiona el contrato técnico transversal de responsividad de
 `Nexus-Battle-Web`, exigido por `RNF-07`.
 
-Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#265`
-Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#195`
+Task: `Refs Dabji/Nexus-Battle-Management#265`
+Enabler: `Refs Dabji/Nexus-Battle-Management#195`
 
 ## Propósito
 
-`EN-007 — Responsividad de la interfaz` (`Nexus-Battle-VI/Nexus-Battle-Management#195`) establece
+`EN-007 — Responsividad de la interfaz` (`Dabji/Nexus-Battle-Management#195`) establece
 una base común de diseño e implementación responsive para las interfaces web del producto. Sin esa
 base, cada Historia de Usuario puede implementar su layout de forma aislada y producir
 superposiciones, controles inaccesibles, navegación rota, duplicación de estilos o incumplimiento de
 `RNF-07`.
 
 `EN-007.1 — Definir y versionar la base responsive reutilizable de Nexus-Battle-Web`
-(`Nexus-Battle-VI/Nexus-Battle-Management#265`) es la Task que deja disponible ese contrato. No
+(`Dabji/Nexus-Battle-Management#265`) es la Task que deja disponible ese contrato. No
 implementa patrones reutilizables concretos (`EN-007.2`) ni ejecuta la evidencia final de
 verificación (`EN-007.3`).
 
@@ -176,7 +176,7 @@ verificación de `RNF-07` como concluida.
 
 ## Compatibilidad con el Design System
 
-`EN-021.7` (`Refs Nexus-Battle-VI/Nexus-Battle-Management#264`), ya integrado en la historia base de
+`EN-021.7` (`Refs Dabji/Nexus-Battle-Management#264`), ya integrado en la historia base de
 `develop` al iniciar esta Task, incorporó la tipografía `Inter` y la librería de iconos `Lucide` al
 código de `Nexus-Battle-Web`. Ese alcance es de recursos tipográficos e iconográficos, no de reglas
 de layout o de spacing responsive, por lo que no existe conflicto entre ambos: este documento no
@@ -215,8 +215,8 @@ Este documento debe actualizarse cuando ocurra cualquiera de los siguientes even
 
 Toda modificación de este documento debe poder trazarse hacia:
 
-- Task: `Refs Nexus-Battle-VI/Nexus-Battle-Management#265`
-- Enabler: `Refs Nexus-Battle-VI/Nexus-Battle-Management#195`
+- Task: `Refs Dabji/Nexus-Battle-Management#265`
+- Enabler: `Refs Dabji/Nexus-Battle-Management#195`
 - RNF: `RNF-07`
 
 Se utiliza siempre el nombre completo del repositorio al referenciar estos números, porque

@@ -1,11 +1,11 @@
 # HU-21 - Resultado de batalla (interfaz)
 
-Trazabilidad: `RF-21` → Management [`#65`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/65) → Task de Web [`#419`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/419) → `types`, `battleReducer`, `useBattleRealtime`, `battleClock`, `BattleTimers`, `resultPresentation` y `BattleResultView`.
+Trazabilidad: `RF-21` → Management [`#65`](https://github.com/Dabji/Nexus-Battle-Management/issues/65) → Task de Web [`#419`](https://github.com/Dabji/Nexus-Battle-Management/issues/419) → `types`, `battleReducer`, `useBattleRealtime`, `battleClock`, `BattleTimers`, `resultPresentation` y `BattleResultView`.
 
 La HU pide que la batalla termine (eliminación, desconexión o 6 minutos), que el sistema declare **un único resultado** y que el jugador lo vea con una **vista de alto impacto** (§7.6 del documento oficial). Este documento describe **solo la interfaz**. Las reglas, los temporizadores, la desconexión, el desempate y la persistencia son de **Combat**; el contrato está en
-[`docs/contracts/hu-21-battle-finish-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-21-battle-finish-v1.md)
+[`docs/contracts/hu-21-battle-finish-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-21-battle-finish-v1.md)
 de Infrastructure y el detalle del servidor en
-[`docs/hu-21-battle-finish.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/blob/develop/docs/hu-21-battle-finish.md)
+[`docs/hu-21-battle-finish.md`](https://github.com/Dabji/Nexus-Battle-Combat/blob/develop/docs/hu-21-battle-finish.md)
 de Combat.
 
 ## Qué hace la interfaz (y qué no)

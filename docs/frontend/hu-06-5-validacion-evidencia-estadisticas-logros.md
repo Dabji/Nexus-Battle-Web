@@ -2,10 +2,10 @@
 
 ## Trazabilidad
 
-- TASK: `Nexus-Battle-VI/Nexus-Battle-Management#279`
-- HU: `Nexus-Battle-VI/Nexus-Battle-Management#15` — Visualización de estadísticas y logros del jugador
-- Épica: `Nexus-Battle-VI/Nexus-Battle-Management#1`
-- PR HU-06.4 (frontend, ya integrado a `develop`): `Nexus-Battle-VI/Nexus-Battle-Web#50`
+- TASK: `Dabji/Nexus-Battle-Management#279`
+- HU: `Dabji/Nexus-Battle-Management#15` — Visualización de estadísticas y logros del jugador
+- Épica: `Dabji/Nexus-Battle-Management#1`
+- PR HU-06.4 (frontend, ya integrado a `develop`): `Dabji/Nexus-Battle-Web#50`
 - HU-06.3 (backend de estadísticas): diferida a un Sprint posterior por bloqueo arquitectónico aprobado. No existe bounded context, contrato ni endpoint de estadísticas/logros al momento de esta validación.
 
 > Nota de acceso: esta validación no pudo leer el texto literal de la TASK #279 ni de la HU #15 en `Nexus-Battle-Management` (repositorio privado, sin `gh` ni credenciales disponibles en este entorno; `GET` a la API pública de GitHub devolvió `404`). Los CA-01…CA-07 y su contenido se evalúan tal como los describió el usuario en la instrucción de esta validación, contrastados contra el código real del repositorio `Nexus-Battle-Web`.
@@ -14,7 +14,7 @@
 
 | Campo                                                           | Valor                                                                                                                                                                                                           |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repositorio                                                     | `Nexus-Battle-VI/Nexus-Battle-Web`                                                                                                                                                                              |
+| Repositorio                                                     | `Dabji/Nexus-Battle-Web`                                                                                                                                                                                        |
 | Rama                                                            | `feat/hu-06-5-validacion-evidencia-estadisticas-logros`                                                                                                                                                         |
 | HEAD                                                            | `ee87ce836facff835a73967ced651e2979a3d0d2` (idéntico a `origin/develop`)                                                                                                                                        |
 | Node                                                            | v24.13.1                                                                                                                                                                                                        |

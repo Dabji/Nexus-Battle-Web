@@ -5,9 +5,9 @@ Trazabilidad: `RF-13` → Management `#22` → `ChatPanel`.
 La HU pide chat «en el lobby y en la sala de batalla activa», entregado en tiempo real, sin mezclar
 salas, procesado una sola vez y sin pérdida. Este documento describe la parte de interfaz. Las reglas
 (quién puede leer y escribir, longitud, frecuencia, retención) son de **Combat**; el protocolo está en
-[`docs/contracts/hu-13-chat-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-13-chat-v1.md)
+[`docs/contracts/hu-13-chat-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-13-chat-v1.md)
 de Infrastructure y el detalle del servidor en
-[`docs/hu-13-chat.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/blob/develop/docs/hu-13-chat.md)
+[`docs/hu-13-chat.md`](https://github.com/Dabji/Nexus-Battle-Combat/blob/develop/docs/hu-13-chat.md)
 de Combat.
 
 ## Qué hay

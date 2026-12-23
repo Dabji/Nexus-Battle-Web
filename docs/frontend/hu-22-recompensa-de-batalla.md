@@ -1,11 +1,11 @@
 # HU-22 - Entrega de cofre de recompensa por acumulación de créditos (interfaz)
 
-Trazabilidad: `RF-22` → Management [`#69`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/69) → Task de Web [`#431`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/431) → `api`, `useBattleReward`, `useWallet`, `rewardPresentation` y `RewardPanel`.
+Trazabilidad: `RF-22` → Management [`#69`](https://github.com/Dabji/Nexus-Battle-Management/issues/69) → Task de Web [`#431`](https://github.com/Dabji/Nexus-Battle-Management/issues/431) → `api`, `useBattleReward`, `useWallet`, `rewardPresentation` y `RewardPanel`.
 
 La HU otorga créditos al terminar una batalla y, al acumular 20 puntos de victoria (máximo 2 cofres por semana, `America/Bogota`), entrega un cofre con un producto real del catálogo. Este documento describe **solo la interfaz**. El cálculo de créditos, el progreso, el sorteo del producto y la entrega al inventario son de **Wallet** y **Combat**; el contrato está en
-[`docs/contracts/hu-22-reward-contract-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-22-reward-contract-v1.md)
+[`docs/contracts/hu-22-reward-contract-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-22-reward-contract-v1.md)
 de Infrastructure y el detalle de la orquestación en
-[`docs/hu-22-reward-workflow.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/blob/develop/docs/hu-22-reward-workflow.md)
+[`docs/hu-22-reward-workflow.md`](https://github.com/Dabji/Nexus-Battle-Combat/blob/develop/docs/hu-22-reward-workflow.md)
 de Combat.
 
 ## Qué hace la interfaz (y qué no)
