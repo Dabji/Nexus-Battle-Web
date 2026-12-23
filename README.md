@@ -17,7 +17,7 @@ Un RPG de cartas y batallas por turnos en el navegador: elige un héroe, equípa
 
 <img src="docs/media/demo.gif" alt="Recorrido por la tienda, el inventario, las misiones y la arena de Nexus Battles VI" width="800" />
 
-[🎮 Qué es](#-qué-es) · [📸 Galería](#-galería) · [🧱 Arquitectura](#-arquitectura) · [🔧 Cómo se hizo](#-cómo-se-hizo) · [🚀 Pruébalo](#-pruébalo-en-tu-equipo) · [👥 Equipo](#-equipo) · [🇺🇸 English](#-english)
+[🎮 Qué es](#-qué-es) · [🎬 Tráiler](#-tráiler) · [📸 Galería](#-galería) · [🧱 Arquitectura](#-arquitectura) · [🔧 Cómo se hizo](#-cómo-se-hizo) · [🚀 Pruébalo](#-pruébalo-en-tu-equipo) · [👥 Equipo](#-equipo) · [🇺🇸 English](#-english)
 
 </div>
 
@@ -43,6 +43,14 @@ Este es el de la **aplicación web**: la única pieza que toca el jugador y la �
 
 > [!NOTE]
 > El juego estuvo publicado en AWS durante el curso. Las imágenes de esta página se grabaron con datos de prueba, y [puedes recorrer las pantallas en local](#-pruébalo-en-tu-equipo) sin montar ningún servicio.
+
+## 🎬 Tráiler
+
+En 90 segundos: cómo se juega, cómo se compra y todo lo que hay alrededor de la arena.
+
+https://github.com/user-attachments/assets/696a922c-cac4-46fe-a0aa-368c54e82e1e
+
+> El video en Full HD está en la [versión 1.0.0](https://github.com/Dabji/Nexus-Battle-Web/releases/tag/v1.0.0). El pago que aparece es simulado. Para recorrer las pantallas por tu cuenta, sigue [Pruébalo en tu equipo](#-pruébalo-en-tu-equipo).
 
 ## 📸 Galería
 
